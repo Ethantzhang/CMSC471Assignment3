@@ -1,0 +1,419 @@
+{
+  "station_name": "dca",
+  "winters": [
+    {
+      "winter_year": 1956,
+      "min_tmin": -9.4,
+      "min_date": "1955-12-16",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 1957,
+      "min_tmin": -13.3,
+      "min_date": "1957-01-18",
+      "snow_depth_on_min_cm": 7.6
+    },
+    {
+      "winter_year": 1958,
+      "min_tmin": -15.0,
+      "min_date": "1958-02-17",
+      "snow_depth_on_min_cm": 25.4
+    },
+    {
+      "winter_year": 1959,
+      "min_tmin": -11.7,
+      "min_date": "1959-01-06",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 1960,
+      "min_tmin": -9.4,
+      "min_date": "1960-03-11",
+      "snow_depth_on_min_cm": 10.2
+    },
+    {
+      "winter_year": 1961,
+      "min_tmin": -15.6,
+      "min_date": "1961-02-02",
+      "snow_depth_on_min_cm": 12.7
+    },
+    {
+      "winter_year": 1962,
+      "min_tmin": -12.8,
+      "min_date": "1962-01-11",
+      "snow_depth_on_min_cm": 2.5
+    },
+    {
+      "winter_year": 1963,
+      "min_tmin": -16.1,
+      "min_date": "1963-01-24",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 1964,
+      "min_tmin": -13.9,
+      "min_date": "1964-01-15",
+      "snow_depth_on_min_cm": 17.8
+    },
+    {
+      "winter_year": 1965,
+      "min_tmin": -12.8,
+      "min_date": "1965-01-31",
+      "snow_depth_on_min_cm": 7.6
+    },
+    {
+      "winter_year": 1966,
+      "min_tmin": -12.8,
+      "min_date": "1966-01-29",
+      "snow_depth_on_min_cm": 10.2
+    },
+    {
+      "winter_year": 1967,
+      "min_tmin": -11.7,
+      "min_date": "1967-02-08",
+      "snow_depth_on_min_cm": 25.4
+    },
+    {
+      "winter_year": 1968,
+      "min_tmin": -13.9,
+      "min_date": "1968-01-12",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 1969,
+      "min_tmin": -10.6,
+      "min_date": "1968-12-11",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 1970,
+      "min_tmin": -15.6,
+      "min_date": "1970-01-09",
+      "snow_depth_on_min_cm": 2.5
+    },
+    {
+      "winter_year": 1971,
+      "min_tmin": -11.7,
+      "min_date": "1971-02-02",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 1972,
+      "min_tmin": -16.1,
+      "min_date": "1972-01-16",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 1973,
+      "min_tmin": -12.8,
+      "min_date": "1973-02-17",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 1974,
+      "min_tmin": -7.8,
+      "min_date": "1974-02-10",
+      "snow_depth_on_min_cm": 5.1
+    },
+    {
+      "winter_year": 1975,
+      "min_tmin": -7.8,
+      "min_date": "1975-02-10",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 1976,
+      "min_tmin": -11.7,
+      "min_date": "1976-01-18",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 1977,
+      "min_tmin": -16.7,
+      "min_date": "1977-01-17",
+      "snow_depth_on_min_cm": 7.6
+    },
+    {
+      "winter_year": 1978,
+      "min_tmin": -12.2,
+      "min_date": "1978-01-10",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 1979,
+      "min_tmin": -14.4,
+      "min_date": "1979-02-10",
+      "snow_depth_on_min_cm": 10.2
+    },
+    {
+      "winter_year": 1980,
+      "min_tmin": -10.0,
+      "min_date": "1980-03-01",
+      "snow_depth_on_min_cm": 2.5
+    },
+    {
+      "winter_year": 1981,
+      "min_tmin": -11.7,
+      "min_date": "1981-01-12",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 1982,
+      "min_tmin": -20.6,
+      "min_date": "1982-01-17",
+      "snow_depth_on_min_cm": 7.6
+    },
+    {
+      "winter_year": 1983,
+      "min_tmin": -8.9,
+      "min_date": "1983-01-20",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 1984,
+      "min_tmin": -16.1,
+      "min_date": "1983-12-25",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 1985,
+      "min_tmin": -20.0,
+      "min_date": "1985-01-21",
+      "snow_depth_on_min_cm": 2.5
+    },
+    {
+      "winter_year": 1986,
+      "min_tmin": -11.7,
+      "min_date": "1985-12-26",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 1987,
+      "min_tmin": -13.9,
+      "min_date": "1987-01-28",
+      "snow_depth_on_min_cm": 43.2
+    },
+    {
+      "winter_year": 1988,
+      "min_tmin": -12.2,
+      "min_date": "1988-01-07",
+      "snow_depth_on_min_cm": 2.5
+    },
+    {
+      "winter_year": 1989,
+      "min_tmin": -10.6,
+      "min_date": "1988-12-12",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 1990,
+      "min_tmin": -15.0,
+      "min_date": "1989-12-22",
+      "snow_depth_on_min_cm": 5.1
+    },
+    {
+      "winter_year": 1991,
+      "min_tmin": -8.3,
+      "min_date": "1991-02-16",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 1992,
+      "min_tmin": -10.0,
+      "min_date": "1992-01-19",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 1993,
+      "min_tmin": -11.7,
+      "min_date": "1993-02-19",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 1994,
+      "min_tmin": -20.0,
+      "min_date": "1994-01-19",
+      "snow_depth_on_min_cm": 2.5
+    },
+    {
+      "winter_year": 1995,
+      "min_tmin": -13.9,
+      "min_date": "1995-02-06",
+      "snow_depth_on_min_cm": 7.6
+    },
+    {
+      "winter_year": 1996,
+      "min_tmin": -15.0,
+      "min_date": "1996-02-05",
+      "snow_depth_on_min_cm": 17.8
+    },
+    {
+      "winter_year": 1997,
+      "min_tmin": -11.7,
+      "min_date": "1997-01-19",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 1998,
+      "min_tmin": -7.8,
+      "min_date": "1998-01-01",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 1999,
+      "min_tmin": -8.9,
+      "min_date": "1999-01-06",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 2000,
+      "min_tmin": -10.0,
+      "min_date": "2000-01-22",
+      "snow_depth_on_min_cm": 5.1
+    },
+    {
+      "winter_year": 2001,
+      "min_tmin": -10.0,
+      "min_date": "2000-12-23",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 2002,
+      "min_tmin": -7.2,
+      "min_date": "2002-03-05",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 2003,
+      "min_tmin": -11.7,
+      "min_date": "2003-01-18",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 2004,
+      "min_tmin": -13.3,
+      "min_date": "2004-01-10",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 2005,
+      "min_tmin": -11.7,
+      "min_date": "2004-12-20",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 2006,
+      "min_tmin": -10.0,
+      "min_date": "2006-02-19",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 2007,
+      "min_tmin": -12.2,
+      "min_date": "2007-02-06",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 2008,
+      "min_tmin": -8.9,
+      "min_date": "2008-02-11",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 2009,
+      "min_tmin": -13.3,
+      "min_date": "2009-01-17",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 2010,
+      "min_tmin": -8.9,
+      "min_date": "2010-01-03",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 2011,
+      "min_tmin": -8.3,
+      "min_date": "2011-01-22",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 2012,
+      "min_tmin": -8.3,
+      "min_date": "2012-01-04",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 2013,
+      "min_tmin": -9.4,
+      "min_date": "2013-01-23",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 2014,
+      "min_tmin": -14.3,
+      "min_date": "2014-01-07",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 2015,
+      "min_tmin": -14.9,
+      "min_date": "2015-02-20",
+      "snow_depth_on_min_cm": 8.0
+    },
+    {
+      "winter_year": 2016,
+      "min_tmin": -10.5,
+      "min_date": "2016-02-14",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 2017,
+      "min_tmin": -9.3,
+      "min_date": "2017-01-08",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 2018,
+      "min_tmin": -13.2,
+      "min_date": "2018-01-07",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 2019,
+      "min_tmin": -12.1,
+      "min_date": "2019-01-31",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 2020,
+      "min_tmin": -5.5,
+      "min_date": "2019-12-19",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 2021,
+      "min_tmin": -4.9,
+      "min_date": "2020-12-26",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 2022,
+      "min_tmin": -8.8,
+      "min_date": "2022-01-22",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 2023,
+      "min_tmin": -12.7,
+      "min_date": "2022-12-24",
+      "snow_depth_on_min_cm": 0.0
+    },
+    {
+      "winter_year": 2024,
+      "min_tmin": -8.8,
+      "min_date": "2024-01-17",
+      "snow_depth_on_min_cm": 5.0
+    }
+  ]
+}
