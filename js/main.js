@@ -10,7 +10,7 @@ const STATIONS = {
 const ERAS = [
   { id: "stat-era-1", start: 1956, end: 1980 },
   { id: "stat-era-2", start: 1981, end: 2005 },
-  { id: "stat-era-3", start: 2006, end: 2026 },
+  { id: "stat-era-3", start: 2006, end: 2024 },
 ];
 
 const stationSelect = document.getElementById("station-select");
@@ -51,7 +51,7 @@ function updateStats(winters, threshold) {
     const subset = winters.filter((d) => d.winter_year >= start && d.winter_year <= end);
     const hits = subset.filter((d) => d.min_tmin <= threshold).length;
     const pct = subset.length ? Math.round((hits / subset.length) * 100) : 0;
-    document.getElementById(id).textContent = `${hits} / ${subset.length} (${pct}%)`;
+    document.getElementById(id).textContent = `${hits} of ${subset.length} winters (${pct}%)`;
   });
 
   presetButtons.forEach((btn) => {
@@ -67,11 +67,17 @@ async function loadStation(code) {
       d3.json(STATIONS[code].daily),
     ]);
 
-    // Viz 1
+    // Viz 1 — the timeline owns the shared threshold. Whenever it changes (drag, preset button, or a
+    // drag on the snowpack chart routed through setThreshold), update the stats and mirror the new value
+    // onto the snowpack chart. The snowpack update is silent so it doesn't bounce back here.
     activeTimeline = initTimeline("#viz-timeline", annualData.winters, {
       stationCode: code,
       initialThreshold: currentThreshold,
-      onThresholdChange: (newTemp) => updateStats(annualData.winters, newTemp),
+      onThresholdChange: (newTemp) => {
+        updateStats(annualData.winters, newTemp);
+        if (activeSnowpack) activeSnowpack.setThreshold(newTemp, true);
+        if (activeDistribution) activeDistribution.setThreshold(newTemp);
+      },
     });
     updateStats(annualData.winters, currentThreshold);
 
@@ -79,22 +85,31 @@ async function loadStation(code) {
     activeDistribution = initDistribution("#viz-distribution", dailyData.days, {
       decadeA: Number(decadeASelect.value),
       decadeB: Number(decadeBSelect.value),
+      initialThreshold: currentThreshold,
       onStatsUpdate: ({ deltaP50, deltaP01 }) => {
         document.getElementById("stat-p50-shift").textContent = formatDelta(deltaP50);
         document.getElementById("stat-p01-shift").textContent = formatDelta(deltaP01);
       },
     });
 
-    // Viz 3
+    // Viz 3 — starts at the current shared threshold (so switching stations doesn't reset it), and
+    // dragging its line moves the timeline's line, which updates everything else.
     activeSnowpack = initSnowpack("#viz-snowpack", dailyData.days, {
       initialDepthCm: Number(snowDepthSelect.value),
       initialDecade: snowDecadeSelect.value,
-      onStatsUpdate: ({ snowDays, bareDays, extremeSnow, extremeTotal, pctOnSnow }) => {
-        document.getElementById("stat-snow-days").textContent = `${snowDays} days`;
-        document.getElementById("stat-bare-days").textContent = `${bareDays} days`;
+      initialThreshold: currentThreshold,
+      onThresholdChange: (newTemp) => {
+        if (activeTimeline) activeTimeline.setThreshold(newTemp);
+      },
+      onStatsUpdate: ({ threshold, snowDays, bareDays, extremeSnow, extremeTotal, pctOnSnow }) => {
+        const fmtCount = d3.format(",");
+        document.getElementById("stat-extreme-snow-label").textContent =
+          `Nights at or below ${formatTemp(threshold)} that had snow on the ground`;
+        document.getElementById("stat-snow-days").textContent = `${fmtCount(snowDays)} nights`;
+        document.getElementById("stat-bare-days").textContent = `${fmtCount(bareDays)} nights`;
         document.getElementById("stat-extreme-snow").textContent = extremeTotal
-          ? `${extremeSnow} / ${extremeTotal} (${pctOnSnow}%)`
-          : "0 nights";
+          ? `${fmtCount(extremeSnow)} of ${fmtCount(extremeTotal)} (${pctOnSnow}%)`
+          : "No nights this cold";
       },
     });
   } catch (err) {

@@ -168,7 +168,7 @@ export function initSnowpack(containerSelector, days, options = {}) {
         const xPos = xScale(currentThreshold);
 
         thresholdGroup.attr("transform", `translate(${xPos},0)`);
-        thresholdLabel.text(`↔ ${currentThreshold.toFixed(1)} °C`);
+        thresholdLabel.text(`↔ ${currentThreshold.toFixed(1).replace("-", "−")} °C`);
 
         emitStats();
         if (!silent) onThresholdChange(currentThreshold);

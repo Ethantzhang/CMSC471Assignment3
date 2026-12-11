@@ -11,7 +11,7 @@
       "winter_year": 1957,
       "min_tmin": -20.0,
       "min_date": "1957-01-18",
-      "snow_depth_on_min_cm": 10.1
+      "snow_depth_on_min_cm": null
     },
     {
       "winter_year": 1958,

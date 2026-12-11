@@ -21,6 +21,7 @@ export function initDistribution(containerSelector, days, options = {}) {
     const {
         decadeA = 1960,
         decadeB = 2020,
+        initialThreshold = -15.0,
         onStatsUpdate = () => { },
     } = options;
 
@@ -58,7 +59,8 @@ export function initDistribution(containerSelector, days, options = {}) {
 
     g.append("g")
         .attr("class", "axis")
-        .call(d3.axisLeft(yScale).ticks(5).tickFormat(d3.format(".2f")));
+        // Density is per 1 °C, so 0.08 means "8% of nights fall within each 1 °C band" around that temperature.
+        .call(d3.axisLeft(yScale).ticks(5).tickFormat((d) => `${Math.round(d * 100)}%`));
 
     g.append("text")
         .attr("x", innerWidth / 2)
@@ -75,7 +77,7 @@ export function initDistribution(containerSelector, days, options = {}) {
         .attr("text-anchor", "middle")
         .attr("fill", "#64748b")
         .attr("font-size", 12)
-        .text("Probability Density");
+        .text("Share of nights (per 1 °C)");
 
     // Group daily TMIN values by decade
     const byDecade = d3.group(days, (d) => Math.floor(d[0] / 10) * 10);
@@ -93,6 +95,20 @@ export function initDistribution(containerSelector, days, options = {}) {
         .x((d) => xScale(d[0]))
         .y((d) => yScale(d[1]));
 
+    // Faint, non-draggable cold-threshold line, drawn first so the curves sit on top of it.
+    // It follows the shared threshold set by the timeline / snowpack charts and the preset buttons.
+    const thresholdLine = g
+        .append("line")
+        .attr("class", "threshold-line-subtle")
+        .attr("y1", 0)
+        .attr("y2", innerHeight);
+    const thresholdText = g
+        .append("text")
+        .attr("class", "threshold-label-subtle")
+        .attr("y", -6)
+        .attr("text-anchor", "middle")
+        .text("cold threshold");
+
     // Layers
     const areaA = g.append("path").attr("class", "kde-area-a");
     const lineA = g.append("path").attr("class", "kde-line-a");
@@ -100,9 +116,24 @@ export function initDistribution(containerSelector, days, options = {}) {
     const lineB = g.append("path").attr("class", "kde-line-b");
     const markersLayer = g.append("g").attr("class", "percentile-markers");
 
+    // Legend (top right, where both curves are near zero)
+    const legend = g.append("g").attr("transform", `translate(${innerWidth - 170}, 6)`);
+    const legendRows = ["a", "b"].map((k, i) => {
+        const row = legend.append("g").attr("transform", `translate(0, ${i * 20})`);
+        row.append("rect").attr("class", `kde-area-${k} legend-swatch-${k}`).attr("width", 14).attr("height", 10).attr("y", -9).attr("rx", 2);
+        return row.append("text").attr("class", "legend-text").attr("x", 20);
+    });
+
+    // Partial decades are labeled so readers know they have fewer winters
+    const decadeLabel = (dec) =>
+        dec === 1950 ? "1950s (1956–59)" : dec === 2020 ? "2020s (2020–24)" : `${dec}s`;
+
     function render(decA, decB) {
         const valsA = (byDecade.get(decA) || []).map((d) => d[1]).sort(d3.ascending);
         const valsB = (byDecade.get(decB) || []).map((d) => d[1]).sort(d3.ascending);
+
+        legendRows[0].text(`Baseline: ${decadeLabel(decA)}`);
+        legendRows[1].text(`Comparison: ${decadeLabel(decB)}`);
 
         const kdeA = gaussianKDE(valsA, grid);
         const kdeB = gaussianKDE(valsB, grid);
@@ -183,7 +214,14 @@ export function initDistribution(containerSelector, days, options = {}) {
             .text(`${label}: ${formatDelta(valB - valA)}`);
     }
 
-    render(decadeA, decadeB);
+    function setThreshold(tempC) {
+        const x = xScale(Math.max(-24, Math.min(0, tempC)));
+        thresholdLine.attr("x1", x).attr("x2", x);
+        thresholdText.attr("x", x);
+    }
 
-    return { update: render };
+    render(decadeA, decadeB);
+    setThreshold(initialThreshold);
+
+    return { update: render, setThreshold };
 }

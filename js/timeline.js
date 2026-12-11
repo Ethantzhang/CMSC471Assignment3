@@ -154,7 +154,7 @@ export function initTimeline(containerSelector, winters, options = {}) {
                 .style("opacity", 1)
                 .html(
                     `<strong>Winter ${d.winter_year - 1}–${String(d.winter_year).slice(-2)}</strong><br/>
-           Coldest night: <strong>${d.min_tmin.toFixed(1)} °C</strong><br/>
+           Coldest night: <strong>${d.min_tmin.toFixed(1).replace("-", "−")} °C</strong><br/>
            Date: ${d.min_date ?? "N/A"}<br/>
            Snow depth: ${snowText}`
                 );
@@ -203,11 +203,12 @@ export function initTimeline(containerSelector, winters, options = {}) {
     let currentThreshold = initialThreshold;
 
     function renderThreshold(tempC, silent = false) {
-        currentThreshold = Math.max(yMin, Math.min(yMax, Math.round(tempC * 10) / 10));
+        // Lowest allowed threshold is -24 °C to match the snowpack chart, whose x-axis starts at -24 °C.
+        currentThreshold = Math.max(-24, Math.min(yMax, Math.round(tempC * 10) / 10));
         const yPos = yScale(currentThreshold);
 
         thresholdGroup.attr("transform", `translate(0,${yPos})`);
-        thresholdLabel.text(`↕ ${currentThreshold.toFixed(1)} °C`);
+        thresholdLabel.text(`↕ ${currentThreshold.toFixed(1).replace("-", "−")} °C`);
 
         stems.attr("stroke", (d) =>
             d.min_tmin <= currentThreshold ? "#93c5fd" : "#e2e8f0"

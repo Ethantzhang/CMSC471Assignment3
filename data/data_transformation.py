@@ -4,6 +4,14 @@ import json
 for location in ["bwi", "dca"]:
     data = np.genfromtxt(location + "_data.csv", delimiter = ",", names = True, dtype = None, encoding = "utf-8")
 
+    # Skip observations that failed NOAA's quality checks (non-empty Q_FLAG), the same rule make_daily_json.py uses.
+    data = data[data["Q_FLAG"] == ""]
+
+    # Snow depth keyed by date (SNWD is stored in mm, so /10 gives cm). Matching by date rather than by array
+    # position matters because some days have a TMIN record but no SNWD record.
+    snow_records = data[data["ELEMENT"] == "SNWD"]
+    snow_by_date = {int(d): v / 10 for d, v in zip(snow_records["DATE"], snow_records["DATA_VALUE"])}
+
     years = np.array([])
     min_temps = np.array([])
     min_dates = np.array([])
@@ -25,13 +33,8 @@ for location in ["bwi", "dca"]:
         date_unformatted = str(tmin_data[i]["DATE"])
         min_dates = np.append(min_dates, date_unformatted[0 : 4] + "-" + date_unformatted[4 : 6] + "-" + date_unformatted[6 : 8])
         
-        # Filter the data again to only the SNWD records and those within the cold season.
-        snow_data = data[data["ELEMENT"] == "SNWD"]
-        snow_data = snow_data[snow_data["DATE"] >= start_date]
-        snow_data = snow_data[snow_data["DATE"] <= end_date]
-        
-        # Append the snow depth on the day when the minimum temperature was lowest to the min_snow array..
-        min_snow = np.append(min_snow, snow_data[i]["DATA_VALUE"] / 10)
+        # Append the snow depth on the same date as the coldest night (NaN if there is no valid snow record that day).
+        min_snow = np.append(min_snow, snow_by_date.get(int(tmin_data[i]["DATE"]), np.nan))
         
     output = {
         "station_name": location,
@@ -40,7 +43,7 @@ for location in ["bwi", "dca"]:
                 "winter_year": int(y),
                 "min_tmin": round(float(t), 1),
                 "min_date": d,
-                "snow_depth_on_min_cm": round(float(s), 1)
+                "snow_depth_on_min_cm": None if np.isnan(s) else round(float(s), 1)
             }
             for y, t, d, s in zip(years, min_temps, min_dates, min_snow)
         ],

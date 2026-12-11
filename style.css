@@ -343,3 +343,101 @@ h2 {
     transition: opacity 0.12s ease;
     z-index: 20;
 }
+/* ---------------------------------------------------------------
+   Narrative elements: intro, chart lead-ins, "What to notice"
+   callouts, and the wrap-up section.
+   --------------------------------------------------------------- */
+
+.how-to-read {
+    font-size: 0.95rem;
+    max-width: 72ch;
+    margin: -1rem 0 1.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--threshold);
+    border-radius: 8px;
+}
+
+.lead {
+    font-size: 0.98rem;
+    max-width: 75ch;
+    margin: -0.25rem 0 1.25rem;
+}
+
+.takeaway {
+    margin-top: 1.25rem;
+    padding: 0.9rem 1.1rem;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+}
+
+.takeaway p {
+    margin: 0.25rem 0 0;
+    font-size: 0.95rem;
+}
+
+.takeaway-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cold-accent);
+}
+
+/* Wrap-up */
+.conclusion ol {
+    margin: 0.75rem 0 1rem;
+    padding-left: 1.25rem;
+}
+
+.conclusion li {
+    margin-bottom: 0.5rem;
+}
+
+.conclusion p {
+    margin: 0;
+}
+
+.about-heading {
+    margin-top: 2.5rem;
+}
+
+/* Viz 2: faint, non-draggable copy of the shared cold threshold */
+.threshold-line-subtle {
+    stroke: var(--threshold);
+    stroke-width: 1.25;
+    stroke-dasharray: 3 4;
+    opacity: 0.45;
+}
+
+.threshold-label-subtle {
+    fill: var(--threshold);
+    font-size: 10px;
+    opacity: 0.7;
+}
+
+/* Viz 2 legend */
+.legend-swatch-a {
+    stroke: #7c3aed;
+    stroke-width: 1.5;
+}
+
+.legend-swatch-b {
+    stroke: #0d9488;
+    stroke-width: 1.5;
+}
+
+.legend-text {
+    fill: var(--text);
+    font-size: 12px;
+}
+
+/* Team byline under the title */
+.byline {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin: -0.25rem 0 1rem;
+}
